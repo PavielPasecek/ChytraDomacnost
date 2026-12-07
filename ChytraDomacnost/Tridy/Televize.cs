@@ -23,5 +23,9 @@ namespace ChytraDomacnost.Tridy
             kanal = k;
         }
 
+        public Televize(string znak)
+        {
+            znacka = znak;
+        }
     }
 }

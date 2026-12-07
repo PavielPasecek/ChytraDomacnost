@@ -1,4 +1,5 @@
 ﻿using ChytraDomacnost.Tridy;
+using System.Diagnostics;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -25,19 +26,20 @@ namespace ChytraDomacnost
             Zelena
         }
 
-        public List<IZarizeni> zarizeni;
+        public List<Zarizeni> zarizeni;
         public MainWindow()
         {
             InitializeComponent();
+            zarizeni = new List<Zarizeni>();
             zarizeni.Add(new Osvetleni());
-            zarizeni.Add(new Televize());
+            zarizeni.Add(new Televize("Samsung"));
             zarizeni.Add(new Klimatizace());
-            zarizeni.Add(new Zaluzie());
+            zarizeni.Add(new Zaluzie(150));
             UpdateUI();
         }
 
         
-        string ZjistiStav(IZarizeni z)
+        string ZjistiStav(Zarizeni z)
         {
             return z.Aktivovano ? "Aktivní" : "Neaktivní";
         }
@@ -45,15 +47,35 @@ namespace ChytraDomacnost
         {
             foreach (var z in zarizeni)
             {
-                txtStavKlimatizace.Text = ZjistiStav(z);
+                // switch nefungoval, stejně nenávidim switch (v IMP ho bohužel mám)
+                if (z.GetType() == typeof(Osvetleni))
+                {
+                    Osvetleni svetlo = (Osvetleni)z;
+                    txtStavOsvetleni.Text = ZjistiStav(svetlo);
+                    svetlo.ZmenBarvu(1);
+                    cmbBarva.SelectedIndex = svetlo.barva;
+                }
+                else if(z.GetType() == typeof(Klimatizace))
+                {
+                    txtStavKlimatizace.Text = ZjistiStav(z);
+                }
+                else if(z.GetType() == typeof(Televize))
+                {
+                    txtStavTelevize.Text = ZjistiStav(z);
+                }
+                else if(z.GetType() == typeof(Zaluzie))
+                {
+                    txtStavZaluzie.Text = ZjistiStav(z);
+                }
+
             }
         }
 
-        void Aktivuj(IZarizeni z)
+        void Aktivuj(Zarizeni z)
         {
             z.Aktivovat();
         }
-        void Deaktivuj(IZarizeni z)
+        void Deaktivuj(Zarizeni z)
         {
             z.Deaktivovat();
         }
@@ -74,6 +96,7 @@ namespace ChytraDomacnost
                     }
                 }
             }
+            UpdateUI();
         }
 
         private void btnZapnoutOsvetleni_Click(object sender, RoutedEventArgs e)
@@ -123,7 +146,7 @@ namespace ChytraDomacnost
 
         private void btnDeaktivovatVse_Click(object sender, RoutedEventArgs e)
         {
-            ZpracujAktivaci(typeof(Zaluzie), true, false);
+            ZpracujAktivaci(typeof(Zaluzie), false, true);
         }
 
         private void btnZobrazitStavy_Click(object sender, RoutedEventArgs e)

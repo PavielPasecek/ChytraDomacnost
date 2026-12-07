@@ -16,5 +16,10 @@ namespace ChytraDomacnost.Tridy
         {
             poloha = p;
         }
+
+        public Zaluzie(float _sirka)
+        {
+            sirka = _sirka;
+        }
     }
 }
