@@ -118,12 +118,12 @@
                     </Grid.ColumnDefinitions>
 
                     <Button x:Name="btnZapnoutOsvetleni"
-                            Content="Aktivovat"/>
+                            Content="Aktivovat" Click="btnZapnoutOsvetleni_Click"/>
 
                     <Button Grid.Column="1"
                             x:Name="btnVypnoutOsvetleni"
                             Content="Deaktivovat"
-                            Background="#64748B"/>
+                            Background="#64748B" Height="32" Margin="4,4,4,0" VerticalAlignment="Top" Click="btnVypnoutOsvetleni_Click"/>
                 </Grid>
             </Grid>
         </Border>
@@ -172,12 +172,12 @@
                     </Grid.ColumnDefinitions>
 
                     <Button x:Name="btnZapnoutTelevizi"
-                            Content="Aktivovat"/>
+                            Content="Aktivovat" Click="btnZapnoutTelevizi_Click"/>
 
                     <Button Grid.Column="1"
                             x:Name="btnVypnoutTelevizi"
                             Content="Deaktivovat"
-                            Background="#64748B"/>
+                            Background="#64748B" Click="btnVypnoutTelevizi_Click"/>
                 </Grid>
             </Grid>
         </Border>
@@ -221,12 +221,12 @@
                     </Grid.ColumnDefinitions>
 
                     <Button x:Name="btnZapnoutKlimatizaci"
-                            Content="Aktivovat"/>
+                            Content="Aktivovat" Click="btnZapnoutKlimatizaci_Click"/>
 
                     <Button Grid.Column="1"
                             x:Name="btnVypnoutKlimatizaci"
                             Content="Deaktivovat"
-                            Background="#64748B"/>
+                            Background="#64748B" Click="btnVypnoutKlimatizaci_Click"/>
                 </Grid>
             </Grid>
         </Border>
@@ -276,12 +276,12 @@
                     </Grid.ColumnDefinitions>
 
                     <Button x:Name="btnZapnoutZaluzie"
-                            Content="Aktivovat"/>
+                            Content="Aktivovat" Click="btnZapnoutZaluzie_Click"/>
 
                     <Button Grid.Column="1"
                             x:Name="btnVypnoutZaluzie"
                             Content="Deaktivovat"
-                            Background="#64748B"/>
+                            Background="#64748B" Click="btnVypnoutZaluzie_Click"/>
                 </Grid>
             </Grid>
         </Border>
@@ -299,16 +299,16 @@
 
             <Button x:Name="btnAktivovatVse"
                     Content="Aktivovat vše"
-                    Background="#15803D"/>
+                    Background="#15803D" Click="btnAktivovatVse_Click"/>
 
             <Button Grid.Column="1"
                     x:Name="btnDeaktivovatVse"
                     Content="Deaktivovat vše"
-                    Background="#DC2626"/>
+                    Background="#DC2626" Click="btnDeaktivovatVse_Click"/>
 
             <Button Grid.Column="2"
                     x:Name="btnZobrazitStavy"
-                    Content="Zobrazit stav všech zařízení"/>
+                    Content="Zobrazit stav všech zařízení" Click="btnZobrazitStavy_Click"/>
         </Grid>
 
         <!-- VÝPIS STAVU -->

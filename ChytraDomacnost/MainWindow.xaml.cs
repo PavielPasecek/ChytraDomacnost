@@ -48,5 +48,87 @@ namespace ChytraDomacnost
                 txtStavKlimatizace.Text = ZjistiStav(z);
             }
         }
+
+        void Aktivuj(IZarizeni z)
+        {
+            z.Aktivovat();
+        }
+        void Deaktivuj(IZarizeni z)
+        {
+            z.Deaktivovat();
+        }
+
+        void ZpracujAktivaci(Type t,bool naco,bool vsechno)
+        {
+            foreach(var z in zarizeni)
+            {
+                if (z.GetType() == t || vsechno)
+                {
+                    if (naco)
+                    {
+                        z.Aktivovat();
+                    }
+                    else
+                    {
+                        z.Deaktivovat();
+                    }
+                }
+            }
+        }
+
+        private void btnZapnoutOsvetleni_Click(object sender, RoutedEventArgs e)
+        {
+            ZpracujAktivaci(typeof(Osvetleni),true,false);
+        }
+
+        private void btnVypnoutOsvetleni_Click(object sender, RoutedEventArgs e)
+        {
+            ZpracujAktivaci(typeof(Osvetleni), false, false);
+        }
+
+        private void btnZapnoutTelevizi_Click(object sender, RoutedEventArgs e)
+        {
+            ZpracujAktivaci(typeof(Televize), true, false);
+        }
+
+        private void btnVypnoutTelevizi_Click(object sender, RoutedEventArgs e)
+        {
+            ZpracujAktivaci(typeof(Televize), false, false);
+        }
+
+        private void btnZapnoutKlimatizaci_Click(object sender, RoutedEventArgs e)
+        {
+            ZpracujAktivaci(typeof(Klimatizace), true, false);
+        }
+
+        private void btnVypnoutKlimatizaci_Click(object sender, RoutedEventArgs e)
+        {
+            ZpracujAktivaci(typeof(Klimatizace), false, false);
+        }
+
+        private void btnZapnoutZaluzie_Click(object sender, RoutedEventArgs e)
+        {
+            ZpracujAktivaci(typeof(Zaluzie), true, false);
+        }
+
+        private void btnVypnoutZaluzie_Click(object sender, RoutedEventArgs e)
+        {
+            ZpracujAktivaci(typeof(Zaluzie), false, false);
+        }
+
+        private void btnAktivovatVse_Click(object sender, RoutedEventArgs e)
+        {
+            ZpracujAktivaci(typeof(Zaluzie), true, true);
+        }
+
+        private void btnDeaktivovatVse_Click(object sender, RoutedEventArgs e)
+        {
+            ZpracujAktivaci(typeof(Zaluzie), true, false);
+        }
+
+        private void btnZobrazitStavy_Click(object sender, RoutedEventArgs e)
+        {
+            UpdateUI();
+        }
     }
 }
