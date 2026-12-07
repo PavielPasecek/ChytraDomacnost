@@ -96,13 +96,16 @@
                             Maximum="100"
                             Value="50"
                             TickFrequency="10"
-                            IsSnapToTickEnabled="True"/>
+                            IsSnapToTickEnabled="True"
+                            ValueChanged="sldIntenzita_ValueChanged"
+                            />
 
                     <TextBlock Text="Barva osvětlení"/>
 
                     <ComboBox x:Name="cmbBarva"
                               Height="28"
-                              SelectedIndex="0">
+                              SelectedIndex="0"
+                              SelectionChanged="cmbBarva_SelectionChanged">
                         <ComboBoxItem Content="Bílá"/>
                         <ComboBoxItem Content="Červená"/>
                         <ComboBoxItem Content="Modrá"/>

@@ -38,20 +38,40 @@ namespace ChytraDomacnost
             UpdateUI();
         }
 
-        
+        void PridejVypis(string Napis,double cislo)
+        {
+            lstStavy.Items.Clear();
+            Label pavel = new Label();
+
+            pavel.Content = Napis + cislo;
+
+            lstStavy.Items.Add(pavel);
+        }
+        void ZjistiNerovnost(bool nerovnost, string PripadnaZprava, double cislo)
+        {
+            if (nerovnost)
+            {
+                PridejVypis(PripadnaZprava,cislo);
+            }
+        }
         string ZjistiStav(Zarizeni z)
         {
             return z.Aktivovano ? "Aktivní" : "Neaktivní";
         }
         void UpdateUI()
         {
+            if (zarizeni == null) return;
             foreach (var z in zarizeni)
             {
+                
                 // switch nefungoval, stejně nenávidim switch (v IMP ho bohužel mám)
                 if (z is Osvetleni svetlo) // Pomohla mi AI
                 {
                     txtStavOsvetleni.Text = ZjistiStav(svetlo);
-                    svetlo.ZmenBarvu(1);
+                    ZjistiNerovnost(sldIntenzita.Value != svetlo.intenzita,"Změněna intenzita: ", sldIntenzita.Value);
+                    svetlo.ZmenIntenzitu(sldIntenzita.Value);
+                    ZjistiNerovnost((byte)cmbBarva.SelectedIndex != svetlo.barva, "Změněna barva na index: ", (byte)cmbBarva.SelectedIndex);
+                    svetlo.ZmenBarvu((byte)cmbBarva.SelectedIndex);
                 }
                 else if (z is Klimatizace klima)
                 {
@@ -158,6 +178,15 @@ namespace ChytraDomacnost
         }
 
         private void btnZobrazitStavy_Click(object sender, RoutedEventArgs e)
+        {
+            UpdateUI();
+        }
+        private void cmbBarva_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            UpdateUI();
+        }
+
+        private void sldIntenzita_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
             UpdateUI();
         }

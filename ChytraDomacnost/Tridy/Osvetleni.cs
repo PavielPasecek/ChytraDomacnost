@@ -8,13 +8,13 @@ namespace ChytraDomacnost.Tridy
     public class Osvetleni : Zarizeni
     {
         public byte barva { get; private set; }
-        public float intenzita { get; private set; }
+        public double intenzita { get; private set; }
 
         public void ZmenBarvu(byte b)
         {
             barva = b;
         }
-        public void ZmenIntenzitu(float i)
+        public void ZmenIntenzitu(double i)
         {
             intenzita = i;
         }
