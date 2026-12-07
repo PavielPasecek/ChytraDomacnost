@@ -1,5 +1,6 @@
 ﻿using ChytraDomacnost.Tridy;
 using System.Diagnostics;
+using System.Security.AccessControl;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -75,8 +76,16 @@ namespace ChytraDomacnost
                 }
                 else if (z is Klimatizace klima)
                 {
-                    //svetlo.ZmenBarvu(1);
                     txtStavKlimatizace.Text = ZjistiStav(klima);
+                    float cislo;
+                    if (!float.TryParse(txtPozadovanaTeplota.Text, out cislo))
+                    {
+                        MessageBox.Show("špatně");
+                        txtPozadovanaTeplota.Text = "0";
+                        return;
+                    }
+                    ZjistiNerovnost(cislo != klima.pozadovanaTeplota, "Změněna požadovaná teplota: ", cislo);
+                    klima.ZmenTeplotu(cislo);
                 }
                 else if (z is Televize telka)
                 {
@@ -187,6 +196,11 @@ namespace ChytraDomacnost
         }
 
         private void sldIntenzita_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            UpdateUI();
+        }
+
+        private void txtPozadovanaTeplota_TextChanged(object sender, TextChangedEventArgs e)
         {
             UpdateUI();
         }

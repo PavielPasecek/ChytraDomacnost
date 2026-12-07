@@ -213,7 +213,9 @@
                     <TextBlock Text="Požadovaná teplota (°C)"/>
 
                     <TextBox x:Name="txtPozadovanaTeplota"
-                             Text="22"/>
+                             Text="22"
+                             TextChanged="txtPozadovanaTeplota_TextChanged"
+                             />
 
                 </StackPanel>
 
