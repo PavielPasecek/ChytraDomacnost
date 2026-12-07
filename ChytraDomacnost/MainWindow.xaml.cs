@@ -86,6 +86,15 @@ namespace ChytraDomacnost
                     }
                     ZjistiNerovnost(cislo != klima.pozadovanaTeplota, "Změněna požadovaná teplota: ", cislo);
                     klima.ZmenTeplotu(cislo);
+                    if (klima.teplota < cislo)
+                    {
+                        klima.teplota++;
+                    }
+                    else if (klima.teplota > cislo)
+                    {
+                        klima.teplota--;
+                    }
+                    txtAktualniTeplota.Text = "Aktuální teplota: " + klima.teplota +"°C";
                 }
                 else if (z is Televize telka)
                 {
