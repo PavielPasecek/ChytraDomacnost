@@ -48,26 +48,34 @@ namespace ChytraDomacnost
             foreach (var z in zarizeni)
             {
                 // switch nefungoval, stejně nenávidim switch (v IMP ho bohužel mám)
-                if (z.GetType() == typeof(Osvetleni))
+                if (z is Osvetleni svetlo) // Pomohla mi AI
+                {
+                    txtStavOsvetleni.Text = ZjistiStav(svetlo);
+                    svetlo.ZmenBarvu(1);
+                }
+                else if (z is Klimatizace klima)
+                {
+                    //svetlo.ZmenBarvu(1);
+                    txtStavKlimatizace.Text = ZjistiStav(klima);
+                }
+                else if (z is Televize telka)
+                {
+                    //svetlo.ZmenBarvu(1);
+                    txtStavTelevize.Text = ZjistiStav(telka);
+                }
+                else if (z is Zaluzie velkeZaluzie)
+                {
+                    //svetlo.ZmenBarvu(1);
+                    txtStavZaluzie.Text = ZjistiStav(velkeZaluzie);
+                }
+                //Můj chybný pokus
+                /*if (z.GetType() == typeof(Osvetleni))
                 {
                     Osvetleni svetlo = (Osvetleni)z;
                     txtStavOsvetleni.Text = ZjistiStav(svetlo);
                     svetlo.ZmenBarvu(1);
                     cmbBarva.SelectedIndex = svetlo.barva;
-                }
-                else if(z.GetType() == typeof(Klimatizace))
-                {
-                    txtStavKlimatizace.Text = ZjistiStav(z);
-                }
-                else if(z.GetType() == typeof(Televize))
-                {
-                    txtStavTelevize.Text = ZjistiStav(z);
-                }
-                else if(z.GetType() == typeof(Zaluzie))
-                {
-                    txtStavZaluzie.Text = ZjistiStav(z);
-                }
-
+                }*/
             }
         }
 
